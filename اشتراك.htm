@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحة الاشتراك</title>
+   <link rel="icon" href="./image.png">
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #007bff;
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff;
+      background: #28a745;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #218838;
+    } nav {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 10px 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li {
+      display: inline-block;
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffd700;
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+  </style>
+</head>
+<body>
+      <nav>
+    <ul>
+      <li><a href="#">الرئيسية</a></li>
+      <li><a href="#">الدروس</a></li>
+      <li><a href="./تواصل معنا .html">تواصل معنا</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>💼 اشتراك الطلاب</h1>
+    <p>
+      الاشتراك الشهري: <strong>300 جنيه</strong><br>
+      يشمل الوصول الكامل لجميع الدروس والشروحات<br>
+      يمكنك الدفع الآن لتفعيل حسابك فورًا
+    </p>
+    <button onclick="window.location.href='الدفع.html'">💳 اشترك الآن</button>
+  </div>
+
+</body>
+</html>

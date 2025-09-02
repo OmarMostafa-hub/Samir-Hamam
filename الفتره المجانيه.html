@@ -1,49 +1,90 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <title>الفترة التجريبية</title>
+   <link rel="icon" href="./image.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
-      font-family: Arial, sans-serif;
-      direction: rtl;
+      font-family: "Cairo", sans-serif;
       margin: 0;
       padding: 0;
-      background: linear-gradient(to right, #f8f9fa, #e9ecef);
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav {
+      background-color: #007bff;
+      padding: 10px 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li {
+      display: inline-block;
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffd700;
     }
 
     .trial-container {
-      max-width: 600px;
-      margin: 50px auto;
+      max-width: 650px;
+      width: 90%;
       background-color: #ffffff;
       padding: 30px;
       border-radius: 15px;
       box-shadow: 0 8px 20px rgba(0,0,0,0.1);
       text-align: center;
+      margin-top: 40px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #007bff;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 30px;
+      line-height: 1.8;
     }
 
     #countdown {
-      font-size: 28px;
+      font-size: 2rem;
       font-weight: bold;
       color: #dc3545;
       margin-bottom: 20px;
     }
 
-    h1 {
-      font-size: 28px;
-      margin-bottom: 20px;
-      color: #343a40;
-    }
-
-    p {
-      font-size: 18px;
-      color: #495057;
-      margin-bottom: 30px;
+    iframe {
+      border-radius: 10px;
+      max-width: 100%;
     }
 
     button {
       padding: 12px 30px;
-      font-size: 16px;
+      font-size: 1rem;
       font-weight: bold;
       color: #fff;
       background-color: #007bff;
@@ -57,29 +98,59 @@
       background-color: #0056b3;
     }
 
-    button:disabled {
-      background-color: #6c757d;
-      cursor: not-allowed;
+    #subscribeBtn {
+      background-color: #28a745;
+      display: none;
+      margin-top: 20px;
     }
 
+    #subscribeBtn:hover {
+      background-color: #218838;
+    }
+
+    #expiredMessage {
+      display: none;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    #expiredMessage h1 {
+      color: #dc3545;
+    }
+
+    #expiredMessage p {
+      color: #555;
+    }
   </style>
 </head>
 <body>
 
+  <nav>
+    <ul>
+      <li><a href="#">الرئيسية</a></li>
+      <li><a href="#">الدروس</a></li>
+      <li><a href="./تواصل معنا .html">تواصل معنا</a></li>
+    </ul>
+  </nav>
+
   <div class="trial-container" id="startPage">
     <h1>🎉 مرحباً بك في الفترة التجريبية</h1>
     <p>اضغط على الزر أدناه لبدء الوصول المجاني لمدة ساعة واحدة! 🌟</p>
-    <button id="startBtn">ابدأ الفترة التجريبية 🚀</button>
+    <button id="startBtn">🚀 ابدأ الفترة التجريبية</button>
   </div>
 
   <div class="trial-container" id="trialPage" style="display:none;">
     <div id="countdown">01:00:00</div>
     <h1>الفترة التجريبية</h1>
-    <p>استمتع بالوصول لكل المحتوى المجاني أثناء الساعة التجريبية! 🌟</p>
+    <p>استمتع بالوصول الكامل للمحتوى المجاني أثناء الساعة التجريبية! 📚</p>
     <iframe width="560" height="315" src="https://www.youtube.com/embed/6vGkZkpzaH8" frameborder="0" allowfullscreen></iframe>
-    <br><br>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/yzZQ6wUd75c" frameborder="0" allowfullscreen></iframe>
-    <button id="subscribeBtn" style="display:none;">اشترك الآن 💳</button>
+    <button id="subscribeBtn">💳 اشترك الآن</button>
+  </div>
+
+  <div class="trial-container" id="expiredMessage">
+    <h1>⚠️ لقد استخدمت الفترة التجريبية من قبل</h1>
+    <p>لا يمكنك تفعيلها مرة أخرى.</p>
+    <button onclick="window.location.href='الدفع.html'">💳 اشترك الآن</button>
   </div>
 
   <script>
@@ -88,6 +159,7 @@
     const trialPage = document.getElementById('trialPage');
     const countdownEl = document.getElementById('countdown');
     const subscribeBtn = document.getElementById('subscribeBtn');
+    const expiredMessage = document.getElementById('expiredMessage');
     let countdownInterval;
 
     function startCountdown(endTime) {
@@ -117,13 +189,9 @@
       const trialExpired = localStorage.getItem("trialExpired");
 
       if (trialExpired === "true") {
-        document.body.innerHTML = `
-          <div class="trial-container">
-            <h1>⚠️ لقد اشتركت في هذا العرض من قبل</h1>
-            <p>لا يمكنك تفعيل الفترة التجريبية مرة أخرى.</p>
-            <button onclick="alert('تحويل لصفحة الاشتراك')">اشترك الآن 💳</button>
-          </div>
-        `;
+        startPage.style.display = "none";
+        trialPage.style.display = "none";
+        expiredMessage.style.display = "block";
       } else if (trialEnd) {
         const now = new Date().getTime();
         if (now < trialEnd) {
@@ -132,20 +200,16 @@
           startCountdown(trialEnd);
         } else {
           localStorage.setItem("trialExpired", "true");
-          document.body.innerHTML = `
-            <div class="trial-container">
-              <h1>⚠️ لقد اشتركت في هذا العرض من قبل</h1>
-              <p>لا يمكنك تفعيل الفترة التجريبية مرة أخرى.</p>
-              <button onclick="alert('تحويل لصفحة الاشتراك')">اشترك الآن 💳</button>
-            </div>
-          `;
+          startPage.style.display = "none";
+          trialPage.style.display = "none";
+          expiredMessage.style.display = "block";
         }
       }
     };
 
     startBtn.addEventListener('click', () => {
       const now = new Date().getTime();
-      const endTime = now + (60 * 60 * 1000); // ساعة
+      const endTime = now + (60 * 60 * 1000); // ساعة واحدة
       localStorage.setItem("trialEnd", endTime);
 
       startPage.style.display = "none";
@@ -154,7 +218,7 @@
     });
 
     subscribeBtn.addEventListener('click', () => {
-      alert("تم تحويلك لصفحة الاشتراك!");
+      window.location.href = "الدفع.html";
     });
   </script>
 
